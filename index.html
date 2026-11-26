@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, elegant semester grade calculator for students.">
+  <title>GradeSpace — Student Grade Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">G</span> gradespace<span class="brand-dot">.</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#dashboard">▦ &nbsp; Overview</a>
+      <a class="nav-item" href="#subjects">▤ &nbsp; My subjects</a>
+      <div class="sidebar-note"><span>✦</span><strong>Small steps add up.</strong><p>Keep showing up. Your progress is worth tracking.</p></div>
+      <div class="sidebar-footer"><span class="avatar">A</span><span><b>Student workspace</b><small>Personal dashboard</small></span></div>
+    </aside>
+    <main class="main-content" id="dashboard">
+      <header class="topbar"><div><p class="eyebrow">YOUR ACADEMIC SPACE</p><h1>Good to see you <span>✦</span></h1><p class="muted">A clear picture of where you stand, one subject at a time.</p></div><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button></header>
+      <section class="summary-grid">
+        <article class="stat-card"><span class="stat-icon purple">◎</span><p>Overall percentage</p><strong id="overallPercent">—</strong><small id="percentCaption">Add marks to get started</small></article>
+        <article class="stat-card"><span class="stat-icon peach">✧</span><p>Estimated CGPA</p><strong id="overallCgpa">—</strong><small>10-point scale</small></article>
+        <article class="stat-card"><span class="stat-icon mint">▤</span><p>Subjects added</p><strong id="subjectCount">0</strong><small>Across this semester</small></article>
+        <article class="stat-card"><span class="stat-icon blue">↗</span><p>Marks obtained</p><strong id="marksTotal">—</strong><small id="marksOutOf">Enter your results</small></article>
+      </section>
+      <section class="content-grid">
+        <section class="panel subjects-panel" id="subjects">
+          <div class="panel-heading"><div><p class="eyebrow">SEMESTER TRACKER</p><h2>Your subjects</h2></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div>
+          <div class="table-wrap"><table><thead><tr><th>SUBJECT</th><th>MARKS</th><th>GRADE</th><th>STATUS</th><th></th></tr></thead><tbody id="subjectRows"><tr class="empty-row"><td colspan="5">No subjects yet. Add your first subject to begin.</td></tr></tbody></table></div>
+          <div class="panel-foot"><span id="subjectHint">Your subject-wise results will appear here.</span><button class="text-btn" id="resetBtn">Reset all</button></div>
+        </section>
+        <aside class="panel grade-panel"><p class="eyebrow">GRADING GUIDE</p><h2>Know your grade</h2><div class="grade-list">
+          <div><span class="grade-pill grade-a">A+</span><span>90–100%</span><b>Outstanding</b></div><div><span class="grade-pill grade-b">A</span><span>80–89%</span><b>Excellent</b></div><div><span class="grade-pill grade-c">B</span><span>70–79%</span><b>Very good</b></div><div><span class="grade-pill grade-d">C</span><span>60–69%</span><b>Good</b></div><div><span class="grade-pill grade-e">D</span><span>50–59%</span><b>Pass</b></div><div><span class="grade-pill grade-f">F</span><span>Below 50%</span><b>Needs work</b></div>
+        </div><p class="grade-disclaimer">Illustrative grade bands. Your institution may use a different scale.</p></aside>
+      </section>
+      <footer class="footer">Made for the learning journey <span>✦</span></footer>
+    </main>
+  </div>
+  <dialog id="subjectDialog"><form method="dialog" id="subjectForm"><div class="modal-heading"><div><p class="eyebrow">SUBJECT DETAILS</p><h2>Add a subject</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+    <label for="subjectName">Subject name</label><input id="subjectName" maxlength="60" placeholder="e.g. Data Science" required>
+    <div class="form-row"><div><label for="marksObtained">Marks obtained</label><input id="marksObtained" type="number" min="0" step="0.5" placeholder="85" required></div><div><label for="maxMarks">Maximum marks</label><input id="maxMarks" type="number" min="1" step="0.5" value="100" required></div></div>
+    <p class="form-error" id="formError" role="alert"></p><div class="modal-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveSubjectBtn" value="save">Save subject</button></div>
+  </form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
